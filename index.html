@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light With Message</title>
+<!-- <script src="index.js"></script> -->
+    <style>
+        body{
+            background-color: #2c2c2c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content:center;
+            height: 100vh;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .traffic-light{
+            width: 100px;
+            background-color: #111;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .light{
+            width: 60px;
+            height: 60px;
+            margin: 15px auto;
+            border-radius: 50%;
+            background: gray;
+            transition: background 0.5s;
+        }
+        #red.on{
+            background: red;
+        }
+        #yellow.on{
+            background: yellow;
+        }
+        #green.on{
+            background: green;
+        }
+        #message{
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="traffic-light">
+        <div id="red" class="light"></div>
+        <div id="yellow" class="light"></div>
+        <div id="green" class="light"></div>
+    </div>
+
+    <div id="message">...</div>
+    
+
+<script>
+    let current = "red";
+
+function changeLight(){
+    document.getElementById("red").classList.remove("on");
+    document.getElementById("yellow").classList.remove("on");
+    document.getElementById("green").classList.remove("on");
+    
+    let msg ="";
+
+
+
+if (current === "red"){
+    document.getElementById("red").classList.add("on");
+    msg = "توقف کنید";
+    current = "yellow";
+}
+else if (current === "yellow"){
+    document.getElementById("yellow").classList.add("on");
+    msg ="آماده باشید";
+    current = "green";
+}
+else{
+    document.getElementById("green").classList.add("on");
+    msg = "حرکت کنید";
+    current = "red";
+}
+
+document.getElementById("message").innerText = msg;
+}
+
+changeLight();
+setInterval(changeLight, 2500);
+</script>
+
+</body>
+</html>
